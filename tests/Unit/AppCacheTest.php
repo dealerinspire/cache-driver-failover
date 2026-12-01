@@ -142,6 +142,20 @@ class AppCacheTest extends TestCase
         $this->assertTrue($this->systemUnderTest->forget($key));
     }
 
+    public function testTouch()
+    {
+        $key = 'key';
+        $ttl = 60;
+
+        $this->cacheMock
+            ->shouldReceive('touch')
+            ->once()
+            ->with($key, $ttl)
+            ->andReturnTrue();
+
+        $this->assertTrue($this->systemUnderTest->touch($key, $ttl));
+    }
+
     public function testAdd()
     {
         $key = 'key';
