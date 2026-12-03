@@ -52,7 +52,7 @@ Type-hint the `DealerInspire\AppCache\AppCacheContract` into your class to begin
 
 ### Laravel Notes
 
-If you are on a version of Laravel lower than 5.8 the cache duration constants in `AppCacheContract`
-will not be accurate. Laravel versions less than 5.8 use cache duration values of minutes. In Laravel 5.8,
-cache duration was changed to use seconds, which is the format that this package follows. Please keep
-this in mind as you're implementing this package and be wary of the constants on Laravel <5.8.
+Version 3.x requires Laravel 13 and PHP 8.3 or later, because `AppCache` implements the Laravel 13
+cache contract, which adds `touch()`. Use 2.x on Laravel 9 through 12.
+
+The cache duration constants in `AppCacheContract` are in seconds.

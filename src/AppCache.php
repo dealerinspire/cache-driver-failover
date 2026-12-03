@@ -247,6 +247,18 @@ class AppCache implements AppCacheContract
     }
 
     /**
+     * Set the expiration of a cached item.
+     *
+     * @param \UnitEnum|string $key
+     * @param \DateTimeInterface|\DateInterval|int $ttl
+     * @phpcsSuppress SlevomatCodingStandard.TypeHints.TypeHintDeclaration.MissingParameterTypeHint
+     */
+    public function touch($key, $ttl): bool
+    {
+        return $this->cache->touch($key, $ttl);
+    }
+
+    /**
      * @param array $tags
      * @return mixed
      */
